@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discord-markov-llm"
+version = "0.1.0"
+description = "Discord bot combining a token-aligned Markov chain over personal chat history with local LLM logits via llama-cpp-python."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "llama-cpp-python>=0.3.0",
+    "discord.py>=2.4.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+dml = "discord_markov_llm.cli:main"
+dml-bot = "discord_markov_llm.bot:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
